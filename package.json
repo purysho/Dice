@@ -1,0 +1,109 @@
+{
+  "name": "dice-classroom",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Customisable educational dice for spontaneous speaking, thinking and writing challenges.",
+  "author": "Dice",
+  "license": "MIT",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR-USERNAME/dice.git"
+  },
+  "homepage": "https://YOUR-USERNAME.github.io/dice/",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/make-icons.mjs && tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "desktop": "npm run build && electron .",
+    "icons": "node scripts/make-icons.mjs",
+    "dist": "npm run icons && npm run build && electron-builder",
+    "dist:win": "npm run icons && npm run build && electron-builder --win",
+    "dist:mac": "npm run icons && npm run build && electron-builder --mac",
+    "dist:linux": "npm run icons && npm run build && electron-builder --linux"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.2.5",
+    "@fontsource-variable/dm-sans": "^5.2.5",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "sharp": "^0.33.5",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.5",
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "^3.2.4"
+  },
+  "build": {
+    "appId": "studio.dice.classroom",
+    "productName": "Dice",
+    "copyright": "Copyright © 2026 Dice",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "artifactName": "Dice-${version}-${os}-${arch}.${ext}",
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icons/icon.icns",
+      "hardenedRuntime": false
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icons/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "shortcutName": "Dice"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Education",
+      "icon": "build/icons/png",
+      "maintainer": "Dice <hello@dice.example>",
+      "synopsis": "Customisable classroom dice"
+    }
+  }
+}
