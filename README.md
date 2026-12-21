@@ -12,7 +12,7 @@ Dice replaces physical classroom dice with custom 4, 6, 8, 10, 12 and 20-sided d
 [![Download for Linux AppImage](https://img.shields.io/badge/Download%20for%20Linux%20(AppImage)-%E2%96%BC-fcc624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/purysho/Dice/releases/latest/download/Dice-Linux-x64.AppImage)
 [![Download for Debian / Ubuntu](https://img.shields.io/badge/Download%20for%20Debian%20%2F%20Ubuntu-%E2%96%BC-a80030?style=for-the-badge&logo=debian)](https://github.com/purysho/Dice/releases/latest/download/Dice-Linux-x64.deb)
 
-> **Release status: pending.** Download links above return 404 until the first `v1.0.0` tag publishes a Release — this is by design (release first, buttons second). Manual runs of the installer workflow only produce workflow artifacts. Checksums for every installer are published in `SHA256SUMS.txt` alongside the assets. Full contract: [docs/release.md](docs/release.md).
+> **Downloads:** the buttons above always point to the newest published Release. If a button returns 404, no Release has been published yet — check the [Releases](https://github.com/purysho/Dice/releases) page or the **Actions** tab. Every Release includes `SHA256SUMS.txt` with checksums for all installers. Full contract: [docs/release.md](docs/release.md).
 
 ![Dice hero — original artwork: "What will we roll into?" beside a Number Talk table with three dice](docs/hero.jpg "Dice — What will we roll into?")
 

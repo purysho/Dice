@@ -61,5 +61,5 @@ jobs:
         with:
           name: dice-screenshots
           path: docs/screenshots/*.jpg
-          if-no-files-found: warning
+          if-no-files-found: warn
           retention-days: 14
