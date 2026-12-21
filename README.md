@@ -1,10 +1,32 @@
 # Dice
 
-**Customisable classroom dice that turn a roll into a spontaneous speaking, thinking or writing challenge.**
+**Custom dice for curious classrooms — roll words, pictures, numbers and symbols into a speaking, thinking or writing challenge.**
 
-Dice replaces physical classroom dice with custom 4, 6, 8, 10, 12 and 20-sided dice. Faces can hold **words, pictures, numbers or symbols**, and several dice can be rolled together. Spotlight chooses *who* participates; Dice decides *what they respond to*.
+Dice replaces physical classroom dice with custom 4, 6, 8, 10, 12 and 20-sided dice. Faces can hold **words, pictures, numbers or symbols**, and several dice can be rolled together. Spotlight chooses *who* participates; Dice decides *what they respond to*. It runs in the browser, installs as a PWA, or ships as a Windows, macOS or Linux desktop app. No accounts, no tracking, no server — everything is saved on your device.
 
-The app is local-first: there are no accounts, no tracking and no server. Dice, collections and the current table are stored in the browser or desktop app on the device.
+▶ [Open the live app](https://purysho.github.io/Dice/)
+
+[![Download for Windows](https://img.shields.io/badge/Download%20for%20Windows-%E2%96%BC-0067c0?style=for-the-badge)](https://github.com/purysho/Dice/releases/latest/download/Dice-Windows-x64-Setup.exe)
+[![Download for macOS](https://img.shields.io/badge/Download%20for%20macOS-%E2%96%BC-2f2f2f?style=for-the-badge&logo=apple)](https://github.com/purysho/Dice/releases/latest/download/Dice-macOS-arm64.dmg)
+[![macOS Intel](https://img.shields.io/badge/macOS%20Intel-%E2%96%BC-2f2f2f?style=for-the-badge&logo=apple)](https://github.com/purysho/Dice/releases/latest/download/Dice-macOS-x64.dmg)
+[![Download for Linux AppImage](https://img.shields.io/badge/Download%20for%20Linux%20(AppImage)-%E2%96%BC-fcc624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/purysho/Dice/releases/latest/download/Dice-Linux-x64.AppImage)
+[![Download for Debian / Ubuntu](https://img.shields.io/badge/Download%20for%20Debian%20%2F%20Ubuntu-%E2%96%BC-a80030?style=for-the-badge&logo=debian)](https://github.com/purysho/Dice/releases/latest/download/Dice-Linux-x64.deb)
+
+> **Release status: pending.** Download links above return 404 until the first `v1.0.0` tag publishes a Release — this is by design (release first, buttons second). Manual runs of the installer workflow only produce workflow artifacts. Checksums for every installer are published in `SHA256SUMS.txt` alongside the assets. Full contract: [docs/release.md](docs/release.md).
+
+![Dice hero — original artwork: "What will we roll into?" beside a Number Talk table with three dice](docs/hero.jpg "Dice — What will we roll into?")
+
+## Screenshots
+
+Screenshots are captured from the real production build by `npm run capture:screenshots` (Playwright) and refreshed automatically by the **Refresh app screenshots** workflow, which commits them to `docs/screenshots/`.
+
+| Roll table | Templates |
+| --- | --- |
+| <img src="docs/screenshots/roll-table.jpg" alt="Roll table with rolled dice, a twist and the challenge card" width="480"> | <img src="docs/screenshots/templates.jpg" alt="Subject templates library" width="480"> |
+| **Die editor** | **Picture faces** |
+| <img src="docs/screenshots/die-editor.jpg" alt="Custom die editor with word faces" width="480"> | <img src="docs/screenshots/picture-faces.jpg" alt="Picture-face picker with built-in illustrations" width="480"> |
+| **My dice** | **Mobile** |
+| <img src="docs/screenshots/dice-bag.jpg" alt="My dice bag with saved dice and collections" width="480"> | <img src="docs/screenshots/mobile.jpg" alt="Dice on a phone-sized screen" width="240"> |
 
 ## What is included
 
@@ -19,47 +41,41 @@ The app is local-first: there are no accounts, no tracking and no server. Dice, 
 - **Desktop app** — a thin Electron wrapper ships the same web build as a Windows, macOS or Linux application.
 - **Local-only saves** — every change is written to `localStorage` on that device straight away; if storage is full or blocked, the header shows **Storage full** and a warning appears, so nothing fails silently.
 
-## Try it locally
+## Downloads and releases
 
-Requires Node.js 20 or newer (Node 22 is used in CI).
+The download buttons are **release-first**: they always point at `https://github.com/purysho/Dice/releases/latest/download/<asset>` with fixed, predictable asset names.
 
-```bash
-npm install
-npm run dev          # local development server
-npm run build        # generates icons, type-checks and builds to dist/
-npm test             # dice, lock and no-repeat logic tests
-npm run desktop      # build and open the desktop app locally
-```
-
-The production build uses a relative base path, so the same `dist/` works at a domain root, on a GitHub Pages project site, in the Freecode preview, and inside Electron.
-
-## Publish the web app on GitHub Pages
-
-1. Create a new GitHub repository and push this project to its `main` branch (replace `YOUR-USERNAME` in `package.json` first if you want the metadata links to be exact).
-2. In the repository open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. The included workflow (`.github/workflows/pages.yml`) runs on every push to `main`: it installs dependencies, generates icons, builds, tests and deploys `dist/`.
-4. Your site will be available at `https://YOUR-USERNAME.github.io/<repository>/`.
-
-No secrets are needed for hosting. Because Vite uses `base: './'`, the workflow works for both project sites (`/<repository>/`) and user sites.
-
-## Build one-click desktop installers
-
-The workflow `.github/workflows/release.yml` builds an installer for each operating system on GitHub's runners:
-
-| OS | Output | Install experience |
+| Platform | Asset | Notes |
 | --- | --- | --- |
-| Windows | `Dice-1.0.0-win-x64.exe` | One-click NSIS installer; creates desktop and Start Menu shortcuts and launches Dice when finished. |
-| macOS | `Dice-1.0.0-mac-x64.dmg` / `arm64.dmg` (+ zip) | Standard drag-to-Applications disk image; universal-friendly separate Intel and Apple silicon builds. |
-| Linux | `Dice-1.0.0-linux-x86_64.AppImage` / `.deb` | AppImage runs on double-click (after marking executable if needed); `.deb` installs through the system package installer. |
+| Windows (x64) | `Dice-Windows-x64-Setup.exe` | One-click NSIS installer; creates desktop and Start Menu shortcuts and launches Dice when finished. |
+| macOS (Apple silicon) | `Dice-macOS-arm64.dmg` (+ `.zip`) | Drag-to-Applications disk image. |
+| macOS (Intel) | `Dice-macOS-x64.dmg` (+ `.zip`) | Drag-to-Applications disk image. |
+| Linux (x64) | `Dice-Linux-x64.AppImage` | Runs on double-click after `chmod +x` if needed. |
+| Debian / Ubuntu (x64) | `Dice-Linux-x64.deb` | Installs through the system package installer. |
+| All | `SHA256SUMS.txt` | SHA-256 checksum for every asset in the release. |
 
-### Release a version
+### Publish a release
+
+The version in `package.json` is currently `1.0.0`, so the first release is `v1.0.0`:
 
 ```bash
 git tag v1.0.0
 git push origin v1.0.0
 ```
 
-Pushing a `v*` tag runs the release workflow, uploads the installers as workflow artifacts and attaches them to a GitHub Release. You can also run the workflow manually from the **Actions** tab to download the artifacts without creating a release.
+Pushing a `v*` tag runs `.github/workflows/release.yml`, which:
+
+1. checks that the tag matches `package.json` `"version"`;
+2. builds the web app, runs the tests and builds the installers on Windows, macOS and Linux runners in parallel;
+3. **only if every platform succeeds**, downloads all artifacts into one `publish` job, writes `SHA256SUMS.txt` and creates the GitHub Release with `gh release create --verify-tag --generate-notes`.
+
+Because the Release is created once, from a single job, a partial release cannot happen. If any platform fails, nothing is published. You can also run **Build desktop installers** manually from the **Actions** tab; manual runs only produce candidate workflow artifacts and never create or change a Release.
+
+For the next version, bump `"version"` in `package.json` first, then push the matching tag (for example `v1.1.0`). The download buttons keep working without any README change because they use `/releases/latest/download/`.
+
+### First-launch notes (unsigned installers)
+
+Desktop installers are **unsigned** in v1.0.0. Windows SmartScreen / macOS Gatekeeper may warn on first launch — use “More info → Run anyway” / right-click → Open only for downloads from the official Purysho GitHub release. Linux AppImages may need `chmod +x`. Do not disable system security globally. For signed public distribution, add your code-signing certificate and notarisation credentials as repository secrets and configure `electron-builder` accordingly.
 
 ### Local installers
 
@@ -70,11 +86,37 @@ npm run dist:mac       # macOS (best on macOS)
 npm run dist:linux     # Linux AppImage + .deb
 ```
 
-Electron Builder can only build some targets on their native OS, which is why the GitHub workflow uses a Windows, macOS and Linux matrix.
+Electron Builder can only build some targets on their native OS, which is why the GitHub workflow uses a Windows, macOS and Linux matrix. macOS builds use a PNG-generated `.icns` and Windows builds use a generated `.ico`; both are created by `scripts/make-icons.mjs`.
 
-### Signing note
+## Try it locally
 
-The generated installers are **unsigned** by default. Windows SmartScreen and macOS Gatekeeper may show a warning on first launch. For public distribution, add your code-signing certificate and notarisation credentials as repository secrets and configure `electron-builder` accordingly. macOS builds use a PNG-generated `.icns` and Windows builds use a generated `.ico`; both are created by `scripts/make-icons.mjs`.
+Requires Node.js 20 or newer (Node 22 is used in CI).
+
+```bash
+npm ci
+npm run dev                  # local development server
+npm run build                # generates icons, type-checks and builds to dist/
+npm test                     # rolling/lock/no-repeat and local-save tests
+npm run desktop              # build and open the desktop app locally
+npm run hero                 # regenerate docs/hero.jpg and docs/social-preview.png
+npm run build && npm run capture:screenshots   # refresh docs/screenshots/*.jpg
+```
+
+The production build uses a relative base path, so the same `dist/` works at a domain root, on a GitHub Pages project site, in the Freecode preview, and inside Electron.
+
+## Publish the web app on GitHub Pages
+
+1. Push this project to `https://github.com/purysho/Dice` on the `main` branch.
+2. In the repository open **Settings → Pages** and set **Source** to **GitHub Actions** (already enabled for this repository).
+3. The included workflow (`.github/workflows/pages.yml`) runs on every push to `main`: it installs dependencies, generates icons, builds, tests and deploys `dist/`.
+4. The live site is available at [https://purysho.github.io/Dice/](https://purysho.github.io/Dice/).
+
+No secrets are needed for hosting. Because Vite uses `base: './'`, the workflow works for both project sites (`/<repository>/`) and user sites.
+
+### Optional repository polish
+
+- **Settings → Social preview**: upload `docs/social-preview.png` (generated by `npm run hero`) as the repo link preview image.
+- **About**: paste the one-line tagline into the repository description and keep the website field set to `https://purysho.github.io/Dice/`.
 
 ## How it works
 
@@ -120,10 +162,19 @@ src/
     storage.test.ts        local-save round-trip, repair and empty-state tests
   styles.css               design system and responsive layout
 electron/main.cjs          Electron desktop wrapper
-scripts/make-icons.mjs     one vector source → SVG, PWA PNGs, ICO, ICNS
+scripts/
+  make-icons.mjs           one vector source → SVG, PWA PNGs, ICO, ICNS
+  make-hero.mjs            README hero + GitHub social preview artwork
+  capture-screenshots.mjs  Playwright screenshots of the production build
+docs/
+  hero.jpg                 README hero banner
+  social-preview.png       GitHub social preview (upload in repo settings)
+  release.md               release & artifact contract
+  screenshots/             app screenshots (committed by the workflow)
 .github/workflows/
   pages.yml                GitHub Pages deployment
-  release.yml              Windows / macOS / Linux installer builds
+  release.yml              installer builds + single-job Release publish
+  screenshots.yml          refreshes docs/screenshots on push to main
 ```
 
 ### Editing templates and starter content

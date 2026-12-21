@@ -9,9 +9,9 @@
   "main": "electron/main.cjs",
   "repository": {
     "type": "git",
-    "url": "https://github.com/YOUR-USERNAME/dice.git"
+    "url": "https://github.com/purysho/Dice.git"
   },
-  "homepage": "https://YOUR-USERNAME.github.io/dice/",
+  "homepage": "https://purysho.github.io/Dice/",
   "scripts": {
     "dev": "vite",
     "build": "node scripts/make-icons.mjs && tsc -b && vite build",
@@ -20,6 +20,8 @@
     "test": "vitest run",
     "desktop": "npm run build && electron .",
     "icons": "node scripts/make-icons.mjs",
+    "hero": "node scripts/make-hero.mjs",
+    "capture:screenshots": "node scripts/capture-screenshots.mjs",
     "dist": "npm run icons && npm run build && electron-builder",
     "dist:win": "npm run icons && npm run build && electron-builder --win",
     "dist:mac": "npm run icons && npm run build && electron-builder --mac",
@@ -39,6 +41,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "electron": "^33.2.1",
     "electron-builder": "^25.1.8",
+    "playwright": "^1.49.1",
     "sharp": "^0.33.5",
     "typescript": "~5.6.2",
     "vite": "^6.0.5",
@@ -64,7 +67,6 @@
         "to": "icon.png"
       }
     ],
-    "artifactName": "Dice-${version}-${os}-${arch}.${ext}",
     "mac": {
       "target": [
         {
@@ -76,6 +78,7 @@
           "arch": ["x64", "arm64"]
         }
       ],
+      "artifactName": "Dice-macOS-${arch}.${ext}",
       "category": "public.app-category.education",
       "icon": "build/icons/icon.icns",
       "hardenedRuntime": false
@@ -87,6 +90,7 @@
           "arch": ["x64"]
         }
       ],
+      "artifactName": "Dice-Windows-${arch}-Setup.${ext}",
       "icon": "build/icons/icon.ico"
     },
     "nsis": {
@@ -100,9 +104,10 @@
     },
     "linux": {
       "target": ["AppImage", "deb"],
+      "artifactName": "Dice-Linux-${arch}.${ext}",
       "category": "Education",
       "icon": "build/icons/png",
-      "maintainer": "Dice <hello@dice.example>",
+      "maintainer": "Purysho <purysho@users.noreply.github.com>",
       "synopsis": "Customisable classroom dice"
     }
   }
