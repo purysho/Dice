@@ -188,3 +188,8 @@ Latest Chrome, Edge, Firefox and Safari. Installable PWA features and offline ca
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+<!-- purysho-education-collection -->
+## Purysho education collection
+
+Explore the [classroom tool catalogue](https://purysho.github.io/#tools) and [developer portfolio](https://github.com/purysho). Consult this repository's licence, release notes and limitations before deployment.
